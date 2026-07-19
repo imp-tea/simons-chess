@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,31 +12,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
-  const imageUrl = new URL("/og.png", `${protocol}://${host}`).toString();
-  const title = "Simon’s Chess — Think in Squares";
-  const description = "Learn chess coordinates by sight, sound, and rhythm with Square Sprint and Chess Flow.";
+const title = "Simon’s Chess — Think in Squares";
+const description = "Learn chess coordinates by sight, sound, and rhythm with Square Sprint and Chess Flow.";
 
-  return {
+export const metadata: Metadata = {
+  metadataBase: new URL("https://imp-tea.github.io/simons-chess/"),
+  title,
+  description,
+  openGraph: {
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: "Simon’s Chess — Think in Squares" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageUrl],
-    },
-  };
-}
+    type: "website",
+    url: "https://imp-tea.github.io/simons-chess/",
+    images: [{ url: "/simons-chess/og.png", width: 1736, height: 909, alt: "Simon’s Chess — Think in Squares" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/simons-chess/og.png"],
+  },
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
